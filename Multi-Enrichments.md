@@ -39,7 +39,7 @@ The new model adds the following functionality:
 - an empty enrichment map indicates the transaction has not yet been tagged
 - maps can contain a key with a value of type `EmptyEnrichment` to indicate that a source was applied, but no enrichment was returned (i.e. `Map("tagger" -> EmptyEnrichment(...)` indicates that the transaction was sent to Tagger, but it was not passed to Naive Bayes and no tag was applied) 
 
-## Multi Enrichment Variants 
+### Multi Enrichment Variants 
 
 [`Enrichment`s]() have multiple subtypes, the simplest subtype that captures the additional information should apply. 
 
@@ -53,7 +53,7 @@ Enrichment Subtype | Information Stored
 `MerchantEnrichment` | tags that pertain to a certain merchant 
 `UnknownEnrichment` | captures unrecognized enrichment types and stores the `json` they provide 
 
-## Multi Enrichment Keys 
+### Multi Enrichment Keys 
 
 `Enrichment`s are stored in a `Map[String, Enrichment]` object, with the following keys indicating the source of the 
 `Enrichment`
@@ -69,9 +69,9 @@ Key | Enrichment Source
 **"scrubber"** | the nickname from the `scrubber` functionality in `Jimmies` as a `NicknameEnrichment`
 **"naiveBayes"** | from `Tagger`, when the enrichment contains a `tag`, but no `nickname` 
 
-## Mapping Between Enrichment Formats
+### Mapping Between Enrichment Formats
 
-### Single to Multi Enrichment 
+#### Single to Multi Enrichment 
 
 To translate a single enriched [`FlattenedTransaction`]() to a multi enriched [`Transaction`](), the `checkNumber`,`nickname` and`tags` fields from the `FlattenedTransaction` are used to create a `Map[String, Enrichment]`. These types will be mapped to the **"historic"** and/or **"checkNumber"** keys. 
 
@@ -83,7 +83,7 @@ To translate a single enriched [`FlattenedTransaction`]() to a multi enriched [`
 **"checkNumber"** enrichment:
 - `CheckEnrichment` if the old format contains a check number
 
-### Multi to Single Enrichment 
+#### Multi to Single Enrichment 
 
 To translate a multi enriched [`Transaction`]() to a single enriched [`FlattenedTransaction`](), a [resolution order]() is used to find the first key present and derive the `memo`, `nickname` and `tags` from that `Enrichment`. 
 
