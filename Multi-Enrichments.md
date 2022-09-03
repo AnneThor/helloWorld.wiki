@@ -10,7 +10,7 @@
 
 [Mapping Between Single and Multi Enrichment Format](#mapping-between-enrichment-formats)
 
-# Motivation
+## Motivation
 
 In an effort to be intentional about the source of enrichment information, a new [`Transaction` model]() is replacing the old [`FlattenedTransaction` model](). `Transaction`s will store enrichment information in a `Map[String, Enrichment]` where the key represents the source of the enrichment, and [`Enrichment`] sub classes store the details. This change was motivated by the desire to answer the question "Where does the enrichment come from?". The new format will also allow us to preserve enrichments from multiple sources, provide a meaningful distinction between `memo` and `nickname`, determine if a `Rule` applied, and introduce an `EmptyEnrichment` as an explicit flag to indicate a service has been called without providing additional enrichment details.
 
